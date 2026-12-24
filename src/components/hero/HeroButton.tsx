@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { HeroIconLinkProps } from '../../../utils/types';
 
 export const HeroButton = ({ href, icon, label }: HeroIconLinkProps) => (

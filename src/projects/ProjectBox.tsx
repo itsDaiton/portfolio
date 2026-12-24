@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ProjectsProps } from '../../utils/types';
 import { faCode, faTvAlt } from '@fortawesome/free-solid-svg-icons';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 export const ProjectBox = ({ image, title, description, github, demo, topics }: ProjectsProps) => {
   const sharedBtnClass =

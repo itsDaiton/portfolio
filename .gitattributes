@@ -1,2 +1,2 @@
-# Bash rejects CRLF, which Git on Windows would otherwise check out.
-*.sh text eol=lf
+# LF everywhere: Bash rejects CRLF, and Prettier's check would fail on a Windows checkout.
+* text=auto eol=lf

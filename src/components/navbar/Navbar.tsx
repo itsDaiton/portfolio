@@ -1,4 +1,4 @@
-import { motion, useCycle } from 'framer-motion';
+import { motion, useCycle } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSun, faMoon } from '@fortawesome/free-solid-svg-icons';
 import { MobileMenu } from './MobileMenu';

@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { NavigationItem } from '../../../utils/types';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 export const FooterSocialIcon = ({ href, icon, label }: NavigationItem) => (
   <motion.a

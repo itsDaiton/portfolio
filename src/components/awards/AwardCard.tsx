@@ -3,7 +3,7 @@ import { AwardsItem } from '../../../utils/types';
 
 const AwardCard = ({ icon, title, date, description }: AwardsItem) => (
   <div className="w-full flex flex-col sm:flex-row items-start bg-white dark:bg-gray-700 rounded-xl shadow-lg p-6">
-    <div className="flex-shrink-0 w-16 h-16 sm:w-12 sm:h-12 flex items-center justify-center bg-slate-100 dark:bg-gray-500 rounded-full mx-auto sm:mx-0">
+    <div className="shrink-0 w-16 h-16 sm:w-12 sm:h-12 flex items-center justify-center bg-slate-100 dark:bg-gray-500 rounded-full mx-auto sm:mx-0">
       <FontAwesomeIcon icon={icon} className="text-3xl sm:text-2xl text-black dark:text-white" />
     </div>
     <div className="mt-4 sm:mt-0 sm:ml-5 flex-1 text-center sm:text-left">
