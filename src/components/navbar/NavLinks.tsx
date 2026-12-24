@@ -1,7 +1,12 @@
 import { motion } from 'framer-motion';
 import { navigation } from '../../../utils/navigation';
 
-export const NavLinks = ({ isMobile = false, onClick = () => {} }) => (
+interface NavLinksProps {
+  isMobile?: boolean;
+  onClick?: () => void;
+}
+
+export const NavLinks = ({ isMobile = false, onClick = () => {} }: NavLinksProps) => (
   <ul
     className={`list-none ${isMobile ? 'flex-col space-y-2' : 'flex-row space-x-16'} flex justify-end items-center flex-1`}
   >
