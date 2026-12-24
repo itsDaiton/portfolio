@@ -1,14 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-poppins: 'Poppins', sans-serif;
+
+  /* In rem like the built-in breakpoints, or Tailwind sorts them wrong. */
+  --breakpoint-ns: 20rem;
+  --breakpoint-es: 25rem;
+}
+
+/* Styles outside a layer override every Tailwind utility, so element styles belong in base. */
+@layer base {
+  * {
+    scroll-behavior: smooth;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
 .button-shadow {
@@ -37,6 +49,8 @@
 }
 
 :root {
+  /* Font Awesome 7 pads every icon to 1.25em unless told otherwise. */
+  --fa-width: auto;
   --swiper-navigation-size: 25px;
 }
 
@@ -112,19 +126,21 @@
   }
 }
 
-.footer-curved {
-  position: relative;
-  overflow: hidden;
-  background-color: #1c1d20;
-}
+@layer components {
+  .footer-curved {
+    position: relative;
+    overflow: hidden;
+    background-color: #1c1d20;
+  }
 
-.footer-curved::before {
-  background: white;
-  position: absolute;
-  content: '';
-  left: 0;
-  right: 0;
-  top: -25px;
-  height: 100px;
-  border-radius: 0 0 50% 50%;
+  .footer-curved::before {
+    background: white;
+    position: absolute;
+    content: '';
+    left: 0;
+    right: 0;
+    top: -25px;
+    height: 100px;
+    border-radius: 0 0 50% 50%;
+  }
 }

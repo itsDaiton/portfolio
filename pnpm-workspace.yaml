@@ -1,0 +1,2 @@
+# Only install versions that have been public for 10 days (in minutes), like the Dependabot cooldown.
+minimumReleaseAge: 14400

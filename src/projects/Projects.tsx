@@ -1,6 +1,6 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Keyboard, Navigation, Pagination, Autoplay } from 'swiper';
-import { motion } from 'framer-motion';
+import { Autoplay, Keyboard, Navigation, Pagination } from 'swiper/modules';
+import { motion } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { projects } from '../../utils/projects';
