@@ -1,0 +1,2 @@
+# Bash rejects CRLF, which Git on Windows would otherwise check out.
+*.sh text eol=lf
