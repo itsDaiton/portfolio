@@ -11,7 +11,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-ESLint is installed but has no working config: version 9 ignores `.eslintrc.ts`.
+Lint `src/` and `utils/` with `npm run lint` (config in `eslint.config.js`).
 
 Format the files you touched with `npx prettier --write <files>`. `npm run format` covers `src/` only and misses `utils/`.
 
