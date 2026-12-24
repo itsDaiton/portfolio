@@ -16,7 +16,7 @@ const Hero = () => {
             David Poslušný
           </h1>
           <p className="font-normal xl:text-[32px] lg:text-[28px] md:text-[24px] sm:text-[20px] es:text-[14px] text-[12px]">
-            AI Engineer | Data Scientist | Software Developer
+            AI Engineer | Data Scientist | Software&nbsp;Developer
           </p>
           <div className="flex es:flex-row flex-col es:items-center items-start es:space-x-5 space-x-0">
             <HeroButton href="#contact" icon={faPaperPlane} label="Contact" />
@@ -30,7 +30,7 @@ const Hero = () => {
             ))}
           </div>
         </div>
-        <div className={`${imageSizeClasses} relative sm:mr-10 sm:mt-10`}>
+        <div className={`${imageSizeClasses} relative sm:mr-10 sm:mt-10 lg:ml-28 shrink-0`}>
           <div
             className={`${imageSizeClasses} rounded-full bg-black dark:bg-gray-700 absolute sm:-top-28 -top-10 sm:-left-28 -left-10 z-10`}
           />
