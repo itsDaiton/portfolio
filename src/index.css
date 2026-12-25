@@ -40,6 +40,7 @@
   .dark .swiper {
     --swiper-navigation-color: white;
     --swiper-pagination-color: white;
+    --swiper-pagination-bullet-inactive-color: white;
   }
 }
 
