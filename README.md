@@ -49,7 +49,7 @@ To change what the page says, edit the files in `utils/`.
 [Render](https://render.com) builds and deploys every push to `main` as a static site. Its build command is:
 
 ```bash
-npm install -g pnpm@12 && pnpm install --frozen-lockfile && pnpm build
+pnpm install --frozen-lockfile && pnpm build
 ```
 
 ## Author
