@@ -6,7 +6,7 @@ const AwardCard = ({ icon, title, date, description }: AwardsItem) => (
     <div className="shrink-0 w-16 h-16 sm:w-12 sm:h-12 flex items-center justify-center bg-slate-100 dark:bg-gray-500 rounded-full mx-auto sm:mx-0">
       <FontAwesomeIcon icon={icon} className="text-3xl sm:text-2xl text-black dark:text-white" />
     </div>
-    <div className="mt-4 sm:mt-0 sm:ml-5 flex-1 text-center sm:text-left">
+    <div className="mt-4 sm:mt-0 sm:ml-5 flex-1 w-full break-words text-center sm:text-left">
       <h4 className="font-semibold text-lg sm:text-xl md:text-2xl text-gray-900 dark:text-white">
         {title}
       </h4>

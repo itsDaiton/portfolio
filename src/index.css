@@ -31,13 +31,17 @@
   box-shadow: 0 5px 10px 2px rgb(255 255 255 / 0.6);
 }
 
-.swiper-pagination-bullet-active {
-  background-color: #1c1d20 !important;
-}
+@layer components {
+  .swiper {
+    --swiper-navigation-color: #1c1d20;
+    --swiper-pagination-color: #1c1d20;
+  }
 
-.swiper-button-prev,
-.swiper-button-next {
-  color: #1c1d20 !important;
+  .dark .swiper {
+    --swiper-navigation-color: white;
+    --swiper-pagination-color: white;
+    --swiper-pagination-bullet-inactive-color: white;
+  }
 }
 
 .swiper-button-next {
