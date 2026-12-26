@@ -1,6 +1,6 @@
 # Portfolio
 
-Single-page React site, live at https://davidposlusny.cz. A push to `main` does not deploy. It opens or updates a "chore: release" pull request, and merging that one deploys to Vercel.
+Single-page React site, live at https://davidposlusny.cz. Every push to `main` is a production release: GitHub Actions opens a "chore: release" pull request, merges it and deploys to Vercel.
 
 ## Commands
 
