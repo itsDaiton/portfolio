@@ -1,6 +1,6 @@
 name: Deploy
 
-# Runs when the version pull request from version-pr.yml is merged.
+# Runs when the version pull request from release.yml is merged.
 on:
   push:
     branches: [main]

@@ -47,7 +47,7 @@ To change what the page says, edit the files in `utils/`.
 
 ## Deployment
 
-1. A push to `main` runs [`version-pr.yml`](.github/workflows/version-pr.yml). It opens or updates one pull request that sets the version in `public/version.json` to `portfolio-<commit hash>` and lists the changes since the last release.
+1. A push to `main` runs [`release.yml`](.github/workflows/release.yml). It opens or updates one pull request that sets the version in `public/version.json` to `portfolio-<commit hash>` and lists the changes since the last release.
 2. Merging that pull request runs [`deploy.yml`](.github/workflows/deploy.yml). It applies the Terraform in `infra/`, then builds the site and deploys it to [Vercel](https://vercel.com).
 
 App settings (project name, Vercel team, framework, domain) are in [`manifest.yml`](manifest.yml). The released version is in the page footer and at https://davidposlusny.cz/version.json.
