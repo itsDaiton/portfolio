@@ -55,9 +55,10 @@ App settings (project name, Vercel team, framework, domain) are in [`manifest.ym
 
 1. **Terraform state.** In [HCP Terraform](https://app.terraform.io), create an organization and set its default execution mode to **Local**, because the plan runs in GitHub Actions. Create an API token.
 2. **GitHub.** Under Settings → Secrets and variables → Actions, add the token as the secret `TF_API_TOKEN` and the organization name as the variable `TF_CLOUD_ORGANIZATION`.
-3. **Vercel.** Under the team's Settings → Build and Deployment → OIDC Policies, add a Vercel CLI policy for this repository and the `main` branch, for all projects. Allow the commands that deploy, pull production environment variables, and add projects and domains. The enabled scopes must include `read:team` and write access to projects, domains and deployments. No Vercel token is stored in GitHub.
-4. **Deploy.** Run the Deploy workflow and check the site on its `vercel.app` address.
-5. **DNS.** Point the domain's `A` record at the address Vercel shows for it. DNS is hosted at WEDOS and is not managed by Terraform.
+3. **Vercel token.** In your [Vercel account settings](https://vercel.com/account/tokens), create a token limited to the team and add it to GitHub as the secret `VERCEL_API_TOKEN`. Terraform uses it to manage the project and domain.
+4. **Vercel OIDC policy.** Under the team's Settings → Build and Deployment → OIDC Policies, add a Vercel CLI policy for all projects with the issuer `https://token.actions.githubusercontent.com`, `aud` set to `https://github.com/itsDaiton` and `sub` set to `repo:itsDaiton/portfolio:ref:refs/heads/main`. Allow `deploy`, and the production `build`, `pull` and `env pull`. The Vercel CLI uses it to deploy.
+5. **Deploy.** Run the Deploy workflow and check the site on its `vercel.app` address.
+6. **DNS.** Point the domain's `A` record at the address Vercel shows for it. DNS is hosted at WEDOS and is not managed by Terraform.
 
 ## Author
 
