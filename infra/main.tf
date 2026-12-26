@@ -20,7 +20,7 @@ locals {
   manifest = yamldecode(file("${path.module}/../manifest.yml"))
 }
 
-# The deploy workflow signs in with a GitHub OIDC token, so no Vercel token is stored.
+# Reads its token from VERCEL_API_TOKEN.
 provider "vercel" {
   team = local.manifest.team
 }

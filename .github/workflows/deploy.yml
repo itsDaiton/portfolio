@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # Signs in to Vercel through its OIDC policy for this repository.
+  id-token: write # Signs the Vercel CLI in through the OIDC policy for this repository.
 
 # Never cancel a run: an interrupted apply can leave the Terraform state locked.
 concurrency:
@@ -35,11 +35,10 @@ jobs:
         env:
           TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
           TF_TOKEN_app_terraform_io: ${{ secrets.TF_API_TOKEN }}
+          # Vercel's OIDC policies cannot allow creating projects or adding domains.
+          VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
         run: |
           terraform init -input=false -lockfile=readonly
-          VERCEL_TERRAFORM_OIDC_TOKEN=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -er .value)
-          echo "::add-mask::$VERCEL_TERRAFORM_OIDC_TOKEN"
-          export VERCEL_TERRAFORM_OIDC_TOKEN
           terraform apply -input=false -auto-approve
           echo "VERCEL_PROJECT_ID=$(terraform output -raw project_id)" >> "$GITHUB_ENV"
           echo "VERCEL_TEAM_ID=$(terraform output -raw team_id)" >> "$GITHUB_ENV"
