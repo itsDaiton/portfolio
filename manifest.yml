@@ -1,0 +1,7 @@
+# App settings. Terraform (infra/main.tf) reads this file and applies it to Vercel.
+# The deploy workflow replaces "dev" with the commit hash and serves the result at /manifest.yml.
+version: portfolio-dev
+name: davidposlusny
+team: itsdaitons-projects
+framework: vite
+domain: davidposlusny.cz
