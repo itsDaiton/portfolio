@@ -1,8 +1,10 @@
 name: Deploy
 
+# Runs when the version pull request from version-pr.yml is merged.
 on:
   push:
     branches: [main]
+    paths: [public/version.json]
   workflow_dispatch:
 
 permissions:

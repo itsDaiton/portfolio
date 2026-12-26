@@ -47,14 +47,15 @@ To change what the page says, edit the files in `utils/`.
 
 ## Deployment
 
-Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml). It applies the Terraform in `infra/`, then builds the site and deploys it to [Vercel](https://vercel.com).
+1. A push to `main` runs [`version-pr.yml`](.github/workflows/version-pr.yml). It opens or updates one pull request that sets the version in `public/version.json` to `portfolio-<commit hash>` and lists the changes since the last release.
+2. Merging that pull request runs [`deploy.yml`](.github/workflows/deploy.yml). It applies the Terraform in `infra/`, then builds the site and deploys it to [Vercel](https://vercel.com).
 
-App settings (project name, Vercel team, framework, domain) are in [`manifest.yml`](manifest.yml). The deployed version, `portfolio-<commit hash>`, is in the page footer and at https://davidposlusny.cz/version.json.
+App settings (project name, Vercel team, framework, domain) are in [`manifest.yml`](manifest.yml). The released version is in the page footer and at https://davidposlusny.cz/version.json.
 
 ### First-time setup
 
 1. **Terraform state.** In [HCP Terraform](https://app.terraform.io), create an organization and set its default execution mode to **Local**, because the plan runs in GitHub Actions. Create an API token.
-2. **GitHub.** Under Settings → Secrets and variables → Actions, add the token as the secret `TF_API_TOKEN` and the organization name as the variable `TF_CLOUD_ORGANIZATION`.
+2. **GitHub.** Under Settings → Secrets and variables → Actions, add the token as the secret `TF_API_TOKEN` and the organization name as the variable `TF_CLOUD_ORGANIZATION`. Under Settings → Actions → General, turn on "Allow GitHub Actions to create and approve pull requests".
 3. **Vercel token.** In your [Vercel account settings](https://vercel.com/account/tokens), create a token limited to the team and add it to GitHub as the secret `VERCEL_API_TOKEN`. Terraform uses it to manage the project and domain.
 4. **Vercel OIDC policy.** Under the team's Settings → Build and Deployment → OIDC Policies, add a Vercel CLI policy for all projects with the issuer `https://token.actions.githubusercontent.com`, `aud` set to `https://github.com/itsDaiton` and `sub` set to `repo:itsDaiton/portfolio:ref:refs/heads/main`. Allow `deploy`, and the production `build`, `pull` and `env pull`. The Vercel CLI uses it to deploy.
 5. **Deploy.** Run the Deploy workflow and check the site on its `vercel.app` address.
