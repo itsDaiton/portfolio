@@ -5,4 +5,4 @@ framework: vite
 domain: davidposlusny.cz
 
 # Set by the Release workflow. Do not edit: changing it on main deploys the site.
-version: portfolio-dev
+version: portfolio-fbfecdd
