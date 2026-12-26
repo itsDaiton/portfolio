@@ -49,6 +49,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      - name: Stamp the version
+        run: |
+          sed -i "s/^version: portfolio-dev$/version: portfolio-${GITHUB_SHA::7}/" manifest.yml
+          grep -qx "version: portfolio-${GITHUB_SHA::7}" manifest.yml
+          cp manifest.yml public/manifest.yml
       # Exports VERCEL_TOKEN and VERCEL_ORG_ID for the Vercel CLI.
       - uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
         with:

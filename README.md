@@ -49,7 +49,7 @@ To change what the page says, edit the files in `utils/`.
 
 Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml). It applies the Terraform in `infra/`, then builds the site and deploys it to [Vercel](https://vercel.com).
 
-App settings (project name, Vercel team, framework, domain) are in [`manifest.yml`](manifest.yml).
+App settings (project name, Vercel team, framework, domain) are in [`manifest.yml`](manifest.yml). Each deploy sets its `version` to `portfolio-<commit hash>`, so https://davidposlusny.cz/manifest.yml shows which commit is live.
 
 ### First-time setup
 
