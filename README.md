@@ -58,7 +58,7 @@ App settings (project name, Vercel team, framework, domain) are in [`manifest.ym
 3. **Vercel token.** In your [Vercel account settings](https://vercel.com/account/tokens), create a token limited to the team and add it to GitHub as the secret `VERCEL_API_TOKEN`. Terraform uses it to manage the project and domain.
 4. **Vercel OIDC policy.** Under the team's Settings → Build and Deployment → OIDC Policies, add a Vercel CLI policy for all projects with the issuer `https://token.actions.githubusercontent.com`, `aud` set to `https://github.com/itsDaiton` and `sub` set to `repo:itsDaiton/portfolio:ref:refs/heads/main`. Allow `deploy`, and the production `build`, `pull` and `env pull`. The Vercel CLI uses it to deploy.
 5. **Deploy.** Run the Deploy workflow and check the site on its `vercel.app` address.
-6. **DNS.** Point the domain's `A` record at the address Vercel shows for it. DNS is hosted at WEDOS and is not managed by Terraform.
+6. **DNS.** Point an `ALIAS` record with an empty name at the `vercel-dns` address Vercel shows for the domain. DNS is hosted at WEDOS and is not managed by Terraform. If HTTPS does not start working, issue the certificate from Vercel.
 
 ## Author
 
