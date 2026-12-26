@@ -18,7 +18,7 @@ There are no tests. A change is ready when `pnpm format:check`, `pnpm lint` and 
 
 - Page content (section text, links, projects, skills, awards) is data in `utils/*.ts`, typed by `utils/types.ts`. Edit wording there; components in `src/` render it. The exception is the name and tagline, which are written directly in `src/components/hero/Hero.tsx`.
 - App settings (project name, Vercel team, framework, domain) are in `manifest.yml`. Terraform in `infra/` reads it, and `.github/workflows/deploy.yml` applies it on every release.
-- The released version is in `public/version.json` and shown in the footer. Never edit it by hand: `.github/workflows/release.yml` sets it, and changing it on `main` starts a deploy.
+- The released version is `version` in `manifest.yml`, shown in the footer and served at `/version.json`. Never edit it by hand: `.github/workflows/release.yml` sets it, and changing it on `main` starts a deploy.
 - Image paths such as `/projects/nev.png` resolve to `public/projects/nev.png`.
 - Tailwind 4 has no config file: the theme, breakpoints and dark mode are set in `src/index.css`. Put custom CSS there inside `@layer base` or `@layer components`, because CSS outside a layer overrides every utility class.
 

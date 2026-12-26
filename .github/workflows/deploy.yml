@@ -1,10 +1,10 @@
 name: Deploy
 
-# Runs when the version pull request from release.yml is merged.
+# Deploys when the version pull request from release.yml is merged.
 on:
   push:
     branches: [main]
-    paths: [public/version.json]
+    paths: [manifest.yml]
   workflow_dispatch:
 
 permissions:
@@ -17,8 +17,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Other edits to manifest.yml wait for the next release.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      released: ${{ steps.check.outputs.released }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: check
+        run: |
+          version() { git show "$1:manifest.yml" | sed -n 's/^version: //p'; }
+          if [ "$(version HEAD^)" != "$(version HEAD)" ]; then
+            echo 'released=true' >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
-    if: github.ref == 'refs/heads/main'
+    needs: check
+    if: github.ref == 'refs/heads/main' && (needs.check.outputs.released == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
