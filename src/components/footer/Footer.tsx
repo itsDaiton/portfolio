@@ -15,7 +15,7 @@ const Footer = () => {
             David Poslušný
           </h1>
           <p className="sm:text-[16px] es:text-[14px] text-[12px]">
-            © 2025 | Designed and built by David Poslušný
+            © {new Date().getFullYear()} | Designed and built by David Poslušný
           </p>
         </div>
         <div className="flex flex-col items-center lg:w-1/3">

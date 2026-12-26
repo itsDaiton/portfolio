@@ -32,7 +32,7 @@ export const projects: ProjectsProps[] = [
       'SpaCy',
       'NLP',
       'Wikidata',
-      'Named Entity Recogniton',
+      'Named Entity Recognition',
       'Named Entity Linking',
     ],
   },
