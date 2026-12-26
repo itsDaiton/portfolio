@@ -1,6 +1,6 @@
 name: Deploy
 
-# Deploys when the version pull request from release.yml is merged.
+# Started by release.yml, or by merging its pull request by hand.
 on:
   push:
     branches: [main]

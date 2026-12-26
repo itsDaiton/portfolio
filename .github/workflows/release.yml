@@ -1,17 +1,19 @@
 name: Release
 
-# Opens or updates the pull request that releases what is on main. Merging it starts deploy.yml.
+# Opens the pull request that releases what is on main, merges it and starts deploy.yml.
 on:
   push:
     branches: [main]
 
 permissions:
+  actions: write # Starts deploy.yml.
   contents: write
   pull-requests: write
 
+# Never cancel a run: it could stop between the merge and the deploy.
 concurrency:
   group: release
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -38,7 +40,7 @@ jobs:
           released=$(sed -n 's/^version: portfolio-//p' manifest.yml)
           version="portfolio-${GITHUB_SHA::7}"
           {
-            echo "Merging this deploys the site as \`$version\`."
+            echo "Deploys the site as \`$version\`."
             echo
             echo "Changes since \`portfolio-$released\`:"
             echo
@@ -60,5 +62,24 @@ jobs:
           if [ -n "$number" ]; then
             gh api -X PATCH "$pulls/$number" -f title="$TITLE" -F body=@"$RUNNER_TEMP/body.md" --jq .html_url
           else
-            gh api "$pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main -F body=@"$RUNNER_TEMP/body.md" --jq .html_url
+            number=$(gh api "$pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main -F body=@"$RUNNER_TEMP/body.md" --jq .number)
           fi
+          echo "NUMBER=$number" >> "$GITHUB_ENV"
+      - name: Merge it and start the deploy
+        if: steps.check.outputs.released != 'true'
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then
+            echo 'main has moved on, so the run for the newer commit makes the release.'
+            exit 0
+          fi
+          # GitHub needs a moment before a new pull request can be merged.
+          for attempt in 1 2 3 4 5; do
+            if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/merge" -f merge_method=squash \
+              -f commit_title="$TITLE (#$NUMBER)" -f sha="$(git rev-parse HEAD)"; then
+              # A merge made with this token does not trigger deploy.yml by itself.
+              gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1

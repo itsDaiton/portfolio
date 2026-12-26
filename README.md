@@ -47,8 +47,8 @@ To change what the page says, edit the files in `utils/`.
 
 ## Deployment
 
-1. A push to `main` runs [`release.yml`](.github/workflows/release.yml). It opens or updates one pull request that sets `version` in [`manifest.yml`](manifest.yml) to `portfolio-<commit hash>` and lists the changes since the last release.
-2. Merging that pull request runs [`deploy.yml`](.github/workflows/deploy.yml). It applies the Terraform in `infra/`, then builds the site and deploys it to [Vercel](https://vercel.com).
+1. A push to `main` runs [`release.yml`](.github/workflows/release.yml). It opens a pull request that sets `version` in [`manifest.yml`](manifest.yml) to `portfolio-<commit hash>` and lists the changes since the last release, then merges it.
+2. It then starts [`deploy.yml`](.github/workflows/deploy.yml), which applies the Terraform in `infra/`, builds the site and deploys it to [Vercel](https://vercel.com).
 
 App settings (project name, Vercel team, framework, domain) are in [`manifest.yml`](manifest.yml) too, and changes to them go live with the next release. The released version is in the page footer and at https://davidposlusny.cz/version.json.
 
