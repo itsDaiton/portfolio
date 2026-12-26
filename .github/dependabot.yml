@@ -22,3 +22,9 @@ updates:
     groups:
       github-actions:
         patterns: ['*']
+  - package-ecosystem: terraform
+    directory: /infra
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 10

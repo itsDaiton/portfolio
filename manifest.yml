@@ -1,0 +1,5 @@
+# App settings. Terraform (infra/main.tf) reads this file and applies it to Vercel.
+name: davidposlusny
+team: itsdaitons-projects
+framework: vite
+domain: davidposlusny.cz
