@@ -17,6 +17,9 @@ const Footer = () => {
           <p className="sm:text-[16px] es:text-[14px] text-[12px]">
             © {new Date().getFullYear()} | Designed and built by David Poslušný
           </p>
+          <a href="/version.json" className="sm:text-[14px] text-[12px] opacity-70 hover:underline">
+            {import.meta.env.VITE_APP_VERSION}
+          </a>
         </div>
         <div className="flex flex-col items-center lg:w-1/3">
           <h2 className="font-semibold md:text-[32px] sm:text-[26px] es:text-[24px] text-[20px] pb-3">

@@ -1,0 +1,64 @@
+name: Release
+
+# Opens or updates the pull request that releases what is on main. Merging it starts deploy.yml.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BRANCH: release/version
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # A push that changes the version is the release itself, so it needs no new pull request.
+      - name: Check for a release
+        id: check
+        run: |
+          version() { git show "$1:manifest.yml" | sed -n 's/^version: //p'; }
+          if [ "$(version HEAD^)" != "$(version HEAD)" ]; then
+            echo 'released=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Push the version change
+        if: steps.check.outputs.released != 'true'
+        run: |
+          released=$(sed -n 's/^version: portfolio-//p' manifest.yml)
+          version="portfolio-${GITHUB_SHA::7}"
+          {
+            echo "Merging this deploys the site as \`$version\`."
+            echo
+            echo "Changes since \`portfolio-$released\`:"
+            echo
+            git log --format='- %s' "$released..HEAD" | grep -v '^- chore: release portfolio-' || echo '- First release'
+          } > "$RUNNER_TEMP/body.md"
+          echo "TITLE=chore: release $version" >> "$GITHUB_ENV"
+
+          sed -i "s/^version: .*/version: $version/" manifest.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$BRANCH"
+          git commit -am "chore: release $version"
+          git push --force origin "$BRANCH"
+      - name: Open or update the pull request
+        if: steps.check.outputs.released != 'true'
+        run: |
+          pulls="repos/$GITHUB_REPOSITORY/pulls"
+          number=$(gh api "$pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api -X PATCH "$pulls/$number" -f title="$TITLE" -F body=@"$RUNNER_TEMP/body.md" --jq .html_url
+          else
+            gh api "$pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main -F body=@"$RUNNER_TEMP/body.md" --jq .html_url
+          fi

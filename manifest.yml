@@ -1,7 +1,8 @@
 # App settings. Terraform (infra/main.tf) reads this file and applies it to Vercel.
-# The deploy workflow replaces "dev" with the commit hash and serves the result at /manifest.yml.
-version: portfolio-dev
 name: davidposlusny
 team: itsdaitons-projects
 framework: vite
 domain: davidposlusny.cz
+
+# Set by the Release workflow. Do not edit: changing it on main deploys the site.
+version: portfolio-dev
