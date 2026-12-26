@@ -7,7 +7,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { SkillsItem, SkillsCategory } from './types';
 
-export const languages: SkillsItem[] = [
+const languages: SkillsItem[] = [
   {
     id: 1,
     title: 'Python',
@@ -46,7 +46,7 @@ export const languages: SkillsItem[] = [
   },
 ];
 
-export const ml: SkillsItem[] = [
+const ml: SkillsItem[] = [
   {
     id: 1,
     title: 'PyTorch',
@@ -73,7 +73,7 @@ export const ml: SkillsItem[] = [
   },
 ];
 
-export const dl: SkillsItem[] = [
+const dl: SkillsItem[] = [
   {
     id: 1,
     title: 'LangChain',
@@ -103,7 +103,7 @@ export const dl: SkillsItem[] = [
     title: 'RAG',
   },
 ];
-export const dataScience: SkillsItem[] = [
+const dataScience: SkillsItem[] = [
   {
     id: 1,
     title: 'PySpark',
@@ -126,7 +126,7 @@ export const dataScience: SkillsItem[] = [
   },
 ];
 
-export const others: SkillsItem[] = [
+const others: SkillsItem[] = [
   {
     id: 1,
     title: 'Git',
